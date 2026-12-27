@@ -59,7 +59,7 @@ pwsh -File .\deploy.ps1
 
 做的事：`hugo --minify` 构建到 `public/` → 打包 scp 到服务器 → 解压到 `/mnt/hdd2/homepage/public`（Caddy :8082 服务，cloudflared 隧道曝光为 `069612.xyz` 根域）。
 
-`发布网站.cmd` 比 `deploy.ps1` 多做了 `git add/commit/push`（提交信息自动生成）；只部署不提交则直接跑 `deploy.ps1`。
+`发布网站.cmd` 比 `deploy.ps1` 多做了 `git add/commit/push`（提交信息用纯英文自动生成，并会自动补推本地未推送的提交）；只部署不提交则直接跑 `deploy.ps1`。
 
 ## 服务器上的配套服务
 

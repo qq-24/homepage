@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 cd /d "%~dp0"
 set "PS=%ProgramFiles%\PowerShell\7\pwsh.exe"
 if exist "%PS%" (
