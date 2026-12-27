@@ -1,0 +1,21 @@
+# 构建并部署 069612.xyz 到服务器
+# 用法：pwsh -File .\deploy.ps1
+$ErrorActionPreference = 'Stop'
+
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$server = 'qmh@100.109.227.56'
+$remote = '/mnt/hdd2/homepage'
+$tgz = Join-Path $env:TEMP 'homepage-public.tgz'
+
+Write-Host '==> hugo build'
+& (Join-Path $root 'tools\hugo.exe') --source $root --destination (Join-Path $root 'public') --gc --minify
+if ($LASTEXITCODE -ne 0) { throw "hugo build failed ($LASTEXITCODE)" }
+
+Write-Host '==> pack & upload'
+tar.exe -C (Join-Path $root 'public') -czf $tgz .
+scp -q $tgz "${server}:/tmp/homepage-public.tgz"
+
+Write-Host '==> swap on server'
+ssh $server "set -e; mkdir -p $remote; rm -rf $remote/public.new; mkdir -p $remote/public.new; tar -xzf /tmp/homepage-public.tgz -C $remote/public.new; rm -rf $remote/public.old; mv $remote/public $remote/public.old; mv $remote/public.new $remote/public; rm -rf $remote/public.old"
+
+Write-Host '==> done: https://069612.xyz/'

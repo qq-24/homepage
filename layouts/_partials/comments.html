@@ -1,0 +1,27 @@
+{{- if .IsPage -}}
+<div id="Comments"></div>
+<link rel="stylesheet" href="https://comment.069612.xyz/dist/Artalk.css" />
+<script src="https://comment.069612.xyz/dist/Artalk.js"></script>
+<script>
+  (function () {
+    if (!window.Artalk) return;
+    var artalk = window.Artalk.init({
+      el: '#Comments',
+      pageKey: location.pathname,
+      pageTitle: document.title,
+      server: 'https://comment.069612.xyz',
+      site: 'qmh 的小站',
+      darkMode: 'auto'
+    });
+    function syncTheme() {
+      if (!artalk || !artalk.setDarkMode) return;
+      artalk.setDarkMode(document.documentElement.dataset.theme === 'dark');
+    }
+    syncTheme();
+    new MutationObserver(syncTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  })();
+</script>
+{{- end -}}

@@ -1,0 +1,9 @@
+# Hugo 构建产物
+public/
+resources/
+.hugo_build.lock
+
+# 本地工具（hugo.exe 等）
+tools/
+# 本地管理员凭据
+.secrets/

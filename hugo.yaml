@@ -1,0 +1,103 @@
+baseURL: "https://069612.xyz/"
+title: "qmh 的小站"
+theme: "PaperMod"
+locale: "zh-cn"
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+enableEmoji: true
+summaryLength: 70
+
+pagination:
+  pagerSize: 10
+
+params:
+  env: production
+  description: "qmh 的个人主页与博客"
+  author: "qmh"
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  ShowToc: true
+  TocOpen: false
+  comments: true
+  hidemeta: false
+  hideSummary: false
+  ShowFullTextinRSS: true
+
+  profileMode:
+    enabled: true
+    title: "qmh"
+    subtitle: "记录 · 折腾 · 代码"
+    imageUrl: ""
+    imageTitle: ""
+    imageWidth: 120
+    imageHeight: 120
+    buttons:
+      - name: 文章
+        url: "posts/"
+      - name: 关于
+        url: "about/"
+      - name: Wordle
+        url: "https://wordle.069612.xyz"
+
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: "https://github.com/qq-24"
+    - name: rss
+      title: RSS
+      url: "index.xml"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    limit: 10
+    keys: ["title", "permalink", "summary", "content"]
+
+  search:
+    fields: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 50
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
