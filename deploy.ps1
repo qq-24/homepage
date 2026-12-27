@@ -13,9 +13,12 @@ if ($LASTEXITCODE -ne 0) { throw "hugo build failed ($LASTEXITCODE)" }
 
 Write-Host '==> pack & upload'
 tar.exe -C (Join-Path $root 'public') -czf $tgz .
+if ($LASTEXITCODE -ne 0) { throw "tar pack failed ($LASTEXITCODE)" }
 scp -q $tgz "${server}:/tmp/homepage-public.tgz"
+if ($LASTEXITCODE -ne 0) { throw "scp upload failed ($LASTEXITCODE)" }
 
 Write-Host '==> swap on server'
 ssh $server "set -e; mkdir -p $remote; rm -rf $remote/public.new; mkdir -p $remote/public.new; tar -xzf /tmp/homepage-public.tgz -C $remote/public.new; rm -rf $remote/public.old; mv $remote/public $remote/public.old; mv $remote/public.new $remote/public; rm -rf $remote/public.old"
+if ($LASTEXITCODE -ne 0) { throw "remote swap failed ($LASTEXITCODE)" }
 
 Write-Host '==> done: https://069612.xyz/'
