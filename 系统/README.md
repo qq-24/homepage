@@ -25,8 +25,9 @@
 |---|---|
 | `系统/content/posts/` | 文章（Markdown），通过根目录 `文章\` 访问 |
 | `系统/content/about.md` 等 | 关于 / 归档 / 搜索页 |
-| `系统/static/images/` | 图片，通过根目录 `图片\` 访问；文章里写 `/images/文件名` |
+| `系统/static/images/` | 图片，通过根目录 `图片\` 访问；文章里直接写文件名（如 `浴室.png`）即可 |
 | `系统/layouts/_partials/` | 评论区（Artalk）、统计（GoatCounter）、favicon 注入 |
+| `系统/layouts/_markup/render-image.html` | 图片渲染模板：把正文里的裸文件名自动映射到 `/images/` |
 | `系统/themes/PaperMod/` | 主题（随仓库携带） |
 | `系统/tools/hugo.exe` | 本地 Hugo（不进 git） |
 | `系统/scripts/` | `new-post.ps1` / `deploy.ps1` / `publish.ps1` |
@@ -61,7 +62,7 @@ summary: "摘要"
 ### 插入图片
 
 1. 把图片放进 `图片\`（即 `系统\static\images\`），例如 `浴室.png`；
-2. 文章里单独一行写：`![浴室](/images/浴室.png)`；
+2. 文章里单独一行写：`![浴室](浴室.png)`（只写文件名即可，不用写 `/images/` 路径；原来的 `![浴室](/images/浴室.png)` 也仍然兼容）；
 3. 双击 `发布网站.cmd` 上线；图片公网地址是 `https://069612.xyz/images/浴室.png`。
 
 ## 本地预览

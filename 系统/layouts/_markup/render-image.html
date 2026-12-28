@@ -1,0 +1,44 @@
+{{- /* 自定义图片渲染：正文中写 ![说明](文件名.png) 会自动指向 /images/文件名.png（即根目录 图片\ 文件夹）。
+       已写 /images/xxx.png、https://... 或页面资源图片的写法保持原样。 */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $defaults := dict "decoding" "async" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $res := or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+  {{- if $res -}}
+    {{- $src = $res.RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+    {{- /* intrinsic size reserves space and avoids layout shift, unless the author sized the image */ -}}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+    {{- if and (in $processableFormats $res.MediaType.SubType) (not (or $.Attributes.width $.Attributes.height)) -}}
+      {{- $defaults = merge $defaults (dict "width" (string $res.Width) "height" (string $res.Height)) -}}
+    {{- end -}}
+  {{- else if and (ne $path "") (not (hasPrefix $path "/")) -}}
+    {{- /* 相对文件名（如 浴室.png 或 sub/a.png）统一指向站点的 /images/ 目录 */ -}}
+    {{- if hasPrefix $path "images/" -}}
+      {{- $src = printf "/%s" $path -}}
+    {{- else -}}
+      {{- $src = printf "/images/%s" $path -}}
+    {{- end -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge $defaults (merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy")) -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}
