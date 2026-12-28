@@ -1,6 +1,13 @@
 baseURL: "https://069612.xyz/"
 title: "qmh 的小站"
 theme: "PaperMod"
+# 目录结构：根目录只留常用入口，其余统一放进「系统」
+contentDir: "系统/content"
+layoutDir: "系统/layouts"
+staticDir: "系统/static"
+themesDir: "系统/themes"
+publishDir: "系统/public"
+resourceDir: "系统/resources"
 locale: "zh-cn"
 defaultContentLanguage: "zh"
 hasCJKLanguage: true

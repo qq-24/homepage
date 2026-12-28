@@ -5,8 +5,8 @@
 
 $ErrorActionPreference = 'Stop'
 
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$postsDir = Join-Path $root 'content\posts'
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$postsDir = Join-Path $root '系统\content\posts'
 if (-not (Test-Path -LiteralPath $postsDir)) {
     throw "找不到文章目录：$postsDir（请确认脚本放在 个人主页 文件夹里）"
 }

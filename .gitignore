@@ -1,9 +1,18 @@
-# Hugo 构建产物
-public/
-resources/
+# Hugo 构建产物与缓存
+系统/public/
+系统/resources/
 .hugo_build.lock
+系统/.hugo_build.lock
 
 # 本地工具（hugo.exe 等）
-tools/
+系统/tools/
+
 # 本地管理员凭据
 .secrets/
+系统/.secrets/
+
+# 根目录常用入口（本机 Windows 链接/快捷方式，不入库）
+/文章
+/图片
+/关于我.lnk
+*.lnk

@@ -9,12 +9,12 @@ try {
 } catch {
 }
 
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location -LiteralPath $root
 
 if (-not $NoDeploy) {
     Write-Host '==> 1/3 构建并部署网站'
-    & (Join-Path $root 'deploy.ps1')
+    & (Join-Path $root '系统\scripts\deploy.ps1')
     if ($LASTEXITCODE -ne 0) {
         throw "deploy.ps1 失败（退出码 $LASTEXITCODE）"
     }
